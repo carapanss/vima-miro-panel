@@ -1,0 +1,273 @@
+
+<style>
+  .plan-wrap { padding: 1rem 0; font-size: 15px; }
+  .phase { margin-bottom: 2rem; }
+  .phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .phase-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+  .phase-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+  .phase-sub { font-size: 13px; color: var(--color-text-secondary); margin-left: auto; }
+  .task-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .task { display: flex; align-items: flex-start; gap: 10px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 14px; }
+  .task-check { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--color-border-secondary); flex-shrink: 0; margin-top: 1px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .task-check.done { background: #1D9E75; border-color: #1D9E75; }
+  .task-check.done::after { content: ''; display: block; width: 5px; height: 9px; border: 2px solid white; border-top: none; border-left: none; transform: rotate(45deg) translate(-1px, -1px); }
+  .task-body { flex: 1; }
+  .task-name { font-size: 14px; color: var(--color-text-primary); line-height: 1.4; }
+  .task-name.done-text { text-decoration: line-through; color: var(--color-text-tertiary); }
+  .task-note { font-size: 12px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.4; }
+  .task-tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; margin-top: 2px; }
+  .tag-gestoria { background: #E1F5EE; color: #085041; }
+  .tag-vosotros { background: #E6F1FB; color: #0C447C; }
+  .tag-web { background: #FAEEDA; color: #633806; }
+  .tag-blocker { background: #FCEBEB; color: #791F1F; }
+  .ph1 { background: #FCEBEB; color: #791F1F; }
+  .ph2 { background: #FAEEDA; color: #633806; }
+  .ph3 { background: #E6F1FB; color: #0C447C; }
+  .ph4 { background: #E1F5EE; color: #085041; }
+  .progress-bar { height: 4px; background: var(--color-background-secondary); border-radius: 2px; margin-bottom: 2rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: #1D9E75; border-radius: 2px; transition: width 0.4s; }
+  .progress-label { font-size: 12px; color: var(--color-text-secondary); text-align: right; margin-top: 4px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+</style>
+
+<div class="plan-wrap">
+  <h2 class="sr-only">Plan de pasos hasta la primera venta legal de Vima Climbing</h2>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#A32D2D"></div>Bloqueante</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3C3489"></div>Vosotros</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#185FA5"></div>Web</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#085041"></div>Gestoría</div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="progress-label" id="progress-label">0 de 16 tareas completadas</div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge ph1">Fase 1</span>
+      <span class="phase-title">Requisitos legales y fiscales</span>
+      <span class="phase-sub">Antes de emitir cualquier factura</span>
+    </div>
+    <ul class="task-list" id="tasks">
+
+      <li class="task" data-id="1">
+        <div class="task-check" onclick="toggle(1)"></div>
+        <div class="task-body">
+          <div class="task-name">Obtener NIF definitivo de la AEAT</div>
+          <div class="task-note">Pendiente de resolución. Lo gestiona la gestoría. Sin esto nada de lo demás es posible.</div>
+        </div>
+        <span class="task-tag tag-blocker">bloqueante</span>
+      </li>
+
+      <li class="task" data-id="2">
+        <div class="task-check" onclick="toggle(2)"></div>
+        <div class="task-body">
+          <div class="task-name">Obtener Tomo/Folio/Hoja del Registro Mercantil</div>
+          <div class="task-note">Llega tras la inscripción definitiva. Lo gestiona la gestoría una vez resuelto el NIF. Obligatorio para incluir en todos los documentos legales.</div>
+        </div>
+        <span class="task-tag tag-gestoria">gestoría</span>
+      </li>
+
+      <li class="task" data-id="3">
+        <div class="task-check" onclick="toggle(3)"></div>
+        <div class="task-body">
+          <div class="task-name">Confirmar alta en el IAE con la gestoría</div>
+          <div class="task-note">Modelo 036. Epígrafe probable: 659.9 (com. al por mayor de otros artículos) o 699 (otros servicios). La gestoría lo sabe. Exentos de pago por volumen, pero el alta es obligatoria.</div>
+        </div>
+        <span class="task-tag tag-gestoria">gestoría</span>
+      </li>
+
+      <li class="task" data-id="4">
+        <div class="task-check" onclick="toggle(4)"></div>
+        <div class="task-body">
+          <div class="task-name">Activar sistema de facturación Verifactu</div>
+          <div class="task-note">Portal gratuito de la AEAT. Requiere NIF definitivo y certificado digital o Cl@ve. Sin esto no podéis emitir facturas válidas con garantías.</div>
+        </div>
+        <span class="task-tag tag-vosotros">vosotros</span>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge ph2">Fase 2</span>
+      <span class="phase-title">Documentos legales en la web</span>
+      <span class="phase-sub">Obligatorio antes de cualquier actividad comercial web</span>
+    </div>
+    <ul class="task-list">
+
+      <li class="task" data-id="5">
+        <div class="task-check" onclick="toggle(5)"></div>
+        <div class="task-body">
+          <div class="task-name">Actualizar PP y T&C con NIF + Tomo/Folio/Hoja definitivos</div>
+          <div class="task-note">Actualmente con datos provisionales. Parche menor pero obligatorio antes de publicar.</div>
+        </div>
+        <span class="task-tag tag-vosotros">vosotros</span>
+      </li>
+
+      <li class="task" data-id="6">
+        <div class="task-check" onclick="toggle(6)"></div>
+        <div class="task-body">
+          <div class="task-name">Publicar Política de Privacidad en /privacy-policy</div>
+          <div class="task-note">Ahora mismo la URL redirige al home. Hay que crear la página con el contenido del doc PP_VIMA v1.1.</div>
+        </div>
+        <span class="task-tag tag-web">web</span>
+      </li>
+
+      <li class="task" data-id="7">
+        <div class="task-check" onclick="toggle(7)"></div>
+        <div class="task-body">
+          <div class="task-name">Publicar Términos y Condiciones en /terms-and-conditions</div>
+          <div class="task-note">Misma situación que la PP. La URL existe pero no tiene contenido.</div>
+        </div>
+        <span class="task-tag tag-web">web</span>
+      </li>
+
+      <li class="task" data-id="8">
+        <div class="task-check" onclick="toggle(8)"></div>
+        <div class="task-body">
+          <div class="task-name">Implementar banner de cookies (RGPD)</div>
+          <div class="task-note">La web no tiene ninguno. Obligatorio por la LSSI-CE. Mínimo: aceptar / rechazar / configurar. Enlace a PP obligatorio desde el banner.</div>
+        </div>
+        <span class="task-tag tag-web">web</span>
+      </li>
+
+      <li class="task" data-id="9">
+        <div class="task-check" onclick="toggle(9)"></div>
+        <div class="task-body">
+          <div class="task-name">Actualizar formulario de contacto con nueva PP</div>
+          <div class="task-note">Debe incluir checkbox de consentimiento y enlace a la PP vigente. El Tally actual puede necesitar ajuste.</div>
+        </div>
+        <span class="task-tag tag-web">web</span>
+      </li>
+
+      <li class="task" data-id="10">
+        <div class="task-check" onclick="toggle(10)"></div>
+        <div class="task-body">
+          <div class="task-name">Añadir mención legal en el footer de la web</div>
+          <div class="task-note">Obligatorio por LSSI-CE: Nombre social, CIF definitivo, domicilio social, email de contacto. El footer actual tiene teléfono y email — falta el resto.</div>
+        </div>
+        <span class="task-tag tag-web">web</span>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge ph3">Fase 3</span>
+      <span class="phase-title">Preparación operativa de venta</span>
+      <span class="phase-sub">Kit de venta listo antes del primer contacto comercial</span>
+    </div>
+    <ul class="task-list">
+
+      <li class="task" data-id="11">
+        <div class="task-check" onclick="toggle(11)"></div>
+        <div class="task-body">
+          <div class="task-name">Actualizar Contrato B2B con NIF + Tomo/Folio definitivos</div>
+          <div class="task-note">El doc ya está redactado. Solo hay que sustituir los datos registrales provisionales.</div>
+        </div>
+        <span class="task-tag tag-vosotros">vosotros</span>
+      </li>
+
+      <li class="task" data-id="12">
+        <div class="task-check" onclick="toggle(12)"></div>
+        <div class="task-body">
+          <div class="task-name">Preparar plantilla de presupuesto / pro forma</div>
+          <div class="task-note">Un PDF o doc con: descripción del kit, precio, condiciones de pago (transferencia), plazo de entrega, validez del presupuesto (ej. 30 días).</div>
+        </div>
+        <span class="task-tag tag-vosotros">vosotros</span>
+      </li>
+
+      <li class="task" data-id="13">
+        <div class="task-check" onclick="toggle(13)"></div>
+        <div class="task-body">
+          <div class="task-name">Verificar cuenta bancaria corporativa operativa</div>
+          <div class="task-note">Necesaria para recibir transferencias a nombre de la S.L. No usar cuentas personales.</div>
+        </div>
+        <span class="task-tag tag-vosotros">vosotros</span>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge ph4">Fase 4</span>
+      <span class="phase-title">Primera venta</span>
+      <span class="phase-sub">Todo lo anterior completado</span>
+    </div>
+    <ul class="task-list">
+
+      <li class="task" data-id="14">
+        <div class="task-check" onclick="toggle(14)"></div>
+        <div class="task-body">
+          <div class="task-name">Enviar oferta comercial + contrato B2B al cliente</div>
+          <div class="task-note">Por email: presupuesto + contrato de compraventa. El cliente debe aceptar por escrito (email o firma).</div>
+        </div>
+        <span class="task-tag tag-vosotros">vosotros</span>
+      </li>
+
+      <li class="task" data-id="15">
+        <div class="task-check" onclick="toggle(15)"></div>
+        <div class="task-body">
+          <div class="task-name">Emitir factura con Verifactu antes o en el momento de entrega</div>
+          <div class="task-note">Con todos los campos legales: NIF definitivo, número de factura, descripción, base imponible, IVA 21%, total. La factura es la que valida la operación fiscalmente.</div>
+        </div>
+        <span class="task-tag tag-vosotros">vosotros</span>
+      </li>
+
+      <li class="task" data-id="16">
+        <div class="task-check" onclick="toggle(16)"></div>
+        <div class="task-body">
+          <div class="task-name">Verificar recepción de pago antes de enviar el producto</div>
+          <div class="task-note">Transferencia confirmada en cuenta corporativa. No enviar hasta tener el ingreso o acuerdo de pago contra entrega si procede.</div>
+        </div>
+        <span class="task-tag tag-vosotros">vosotros</span>
+      </li>
+
+    </ul>
+  </div>
+
+  <div style="margin-top: 1.5rem; display: flex; gap: 10px; flex-wrap: wrap;">
+    <button onclick="sendPrompt('Genera el manual de actuación de venta B2B')">Manual de venta B2B ↗</button>
+    <button onclick="sendPrompt('Genera el manual de actuación de venta B2C')">Manual de venta B2C ↗</button>
+    <button onclick="sendPrompt('Genera la plantilla de presupuesto B2B para Vima Climbing')">Plantilla presupuesto ↗</button>
+  </div>
+</div>
+
+<script>
+  const state = {};
+  const total = 16;
+
+  function toggle(id) {
+    state[id] = !state[id];
+    const tasks = document.querySelectorAll('.task');
+    tasks.forEach(t => {
+      const tid = parseInt(t.dataset.id);
+      if (tid === id) {
+        const check = t.querySelector('.task-check');
+        const name = t.querySelector('.task-name');
+        if (state[id]) {
+          check.classList.add('done');
+          name.classList.add('done-text');
+        } else {
+          check.classList.remove('done');
+          name.classList.remove('done-text');
+        }
+      }
+    });
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const done = Object.values(state).filter(Boolean).length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = done + ' de ' + total + ' tareas completadas';
+  }
+</script>
